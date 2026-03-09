@@ -1,0 +1,40 @@
+{% extends 'app/dummy.html' %}
+
+{% block title %}
+    <title>SchoolDetail</title>
+
+{% endblock %}
+{% block body_block %}
+
+    <center>
+        <h1>Detail Information of the {{schoolobject.scname}}</h1>
+
+        <h3>Name of the School is {{schoolobject.scname}}</h3>
+        <h3>Location of the school is {{schoolobject.scloc}}</h3>
+        <h3>Principal of the school is {{schoolobject.scprincipal}}</h3>
+
+
+        <h1>Details of the Students</h1>
+
+        <table border="3px">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+            </tr>
+            {% for sto in schoolobject.students.all %}
+            <tr>
+                <td>{{sto.stname}}</td>
+                <td>{{sto.stage}}</td>
+            </tr>
+ 
+            {% endfor %}
+           
+
+        </table>
+
+        <a href="{% url 'SchoolUpdate' pk=schoolobject.pk %}" class="btn btn-primary">SchoolUpdate</a>
+        <a href="{% url 'SchoolDelete' pk=schoolobject.pk %}" class="btn btn-danger">SchoolDelete</a>
+      
+    </center>
+    
+{% endblock %}

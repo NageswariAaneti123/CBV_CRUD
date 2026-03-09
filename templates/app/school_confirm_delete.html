@@ -1,0 +1,21 @@
+{% extends 'app/dummy.html' %}
+
+{% block title %}
+    <title>SchoolDelete</title>
+
+{% endblock %}
+
+
+{% block body_block %}
+<center>
+<h1>Are Your Sure In Deleting {{scobj.scname}} ?</h1>
+  <form method="POST">
+      {% csrf_token %}
+       <button class="btn btn-danger">Are u sure to delete</button>
+      <a href="{% url 'SchoolList' %}" class="btn btn-primary">No go back </a>
+      
+  </form>
+
+        
+    </center>
+{% endblock %}
